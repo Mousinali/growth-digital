@@ -112,19 +112,43 @@
     if (use) use.setAttribute('href', open ? '#i-minus' : '#i-plus');
   }
 
-  // ---------- Price reveal ----------
-  function unlock(box) {
-    if (!box || box.dataset.state === 'open') return;
-    box.dataset.state = 'open';
-    if (window.gsap && !reduceMotion) {
-      gsap.from($$('.p-open', box), { y: 8, opacity: 0, duration: 0.5, stagger: 0.05, ease: 'power3.out' });
-    }
+  // ---------- Price reveal with a 5-minute offer window ----------
+  // One offer per visitor, shared by every price box and kept across reloads.
+  // shortcut: client-side only (clearing storage resets it); the counsellor/back-end must honour the real price.
+  const OFFER_MS = 5 * 60 * 1000;
+  const OFFER_KEY = 'gsa-offer-start';
+  let offerTimer = null;
+
+  const offerStart = () => { try { return Number(localStorage.getItem(OFFER_KEY)) || 0; } catch { return 0; } };
+  const offerState = () => { const t = offerStart(); if (!t) return 'locked'; return Date.now() - t < OFFER_MS ? 'open' : 'expired'; };
+
+  function renderOffer(animate) {
+    const state = offerState();
+    $$('.price-box').forEach((box) => {
+      const was = box.dataset.state;
+      box.dataset.state = state;
+      $('[data-reveal]', box)?.toggleAttribute('disabled', state === 'expired');
+      if (animate && state === 'open' && was !== 'open' && window.gsap && !reduceMotion) {
+        gsap.from($$('.p-open', box), { y: 8, opacity: 0, duration: 0.5, stagger: 0.05, ease: 'power3.out' });
+      }
+    });
+    if (state !== 'open') { clearInterval(offerTimer); offerTimer = null; return; }
+    const left = Math.max(0, OFFER_MS - (Date.now() - offerStart()));
+    const txt = `${String(Math.floor(left / 60000)).padStart(2, '0')}:${String(Math.floor(left / 1000) % 60).padStart(2, '0')}`;
+    $$('[data-timer]').forEach((el) => { el.textContent = txt; });
+    if (!offerTimer) offerTimer = setInterval(() => renderOffer(false), 1000);
+  }
+
+  function unlock() {
+    if (offerState() !== 'locked') return;
+    try { localStorage.setItem(OFFER_KEY, String(Date.now())); } catch { /* storage blocked: offer lasts for this page view only */ }
+    renderOffer(true);
   }
 
   document.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-reveal]');
-    if (btn) unlock(btn.closest('.price-box'));
+    if (e.target.closest('[data-reveal]')) unlock();
   });
+  renderOffer(false);
 
   // ---------- Lead form ----------
   // shortcut: no backend yet — resolve immediately; replace with a real POST (e.g. fetch('/api/lead')) before launch.
@@ -153,15 +177,21 @@
       $('[data-submit-label]', btn).textContent = 'Submit Your Query';
     });
     const inputs = $$('input', form);
+    // Read-only until touched keeps browser autofill from offering saved details.
+    inputs.forEach((input) => {
+      const arm = () => input.removeAttribute('readonly');
+      input.addEventListener('pointerdown', arm);
+      input.addEventListener('focus', arm);
+    });
     inputs.forEach((input) => input.addEventListener('input', () => {
-      if (input.hasAttribute('aria-invalid')) setError(input, RULES[input.name](input.value));
+      if (input.hasAttribute('aria-invalid')) setError(input, RULES[input.dataset.rule](input.value));
     }));
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       let firstBad = null;
       inputs.forEach((input) => {
-        const msg = RULES[input.name](input.value);
+        const msg = RULES[input.dataset.rule](input.value);
         setError(input, msg);
         if (msg && !firstBad) firstBad = input;
       });
@@ -169,11 +199,12 @@
 
       const btn = $('button[type="submit"]', form);
       const label = $('[data-submit-label]', btn);
-      unlock($('.price-box', form));
+      unlock();
       btn.disabled = true;
       label.textContent = 'Submitting…';
-      const data = Object.fromEntries(new FormData(form));
+      const data = Object.fromEntries(inputs.map((i) => [i.dataset.rule, i.value.trim()]));
       data.phone = data.phone.replace(/\D/g, '');
+      data.price = offerState() === 'open' ? 6500 : 7500; // what the visitor was shown at submit time
       submitLead(data)
         .then(() => {
           label.textContent = 'Submitted. We’ll call you shortly';
@@ -200,7 +231,9 @@
       modal.setAttribute('aria-hidden', 'false');
       document.body.classList.add('modal-open');
       lenis?.stop();
-      setTimeout(() => $('input', panel)?.focus({ preventScroll: true }), 350);
+      // Focus the dialog, not the first field: focusing a field would invite browser autofill.
+      panel.setAttribute('tabindex', '-1');
+      setTimeout(() => panel.focus({ preventScroll: true }), 350);
     };
     const close = () => {
       modal.classList.remove('is-open');

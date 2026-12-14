@@ -135,26 +135,26 @@
             <span class="p-locked text-[13px] text-muted">Full program fee</span>
           </div>
           <button type="button" class="offer-strip mt-3 flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left text-[13px] font-semibold" data-reveal aria-live="polite">
-            <span><span class="p-locked">Unlock instant booking offer</span><span class="p-open">Offer unlocked. Submit to lock in ₹6,500</span></span>
-            <span class="offer-chip shrink-0 rounded-full px-2.5 py-1 text-[11px] text-white"><span class="p-locked">Tap to reveal</span><span class="p-open">₹1,000 off ✓</span></span>
+            <span><span class="p-locked p-offer">Unlock instant booking offer</span><span class="p-expired">Instant booking offer expired</span><span class="p-open">Offer ends in <b data-timer>05:00</b></span></span>
+            <span class="offer-chip shrink-0 rounded-full px-2.5 py-1 text-[11px] text-white"><span class="p-locked p-offer">Tap to reveal</span><span class="p-expired">Expired</span><span class="p-open">₹1,000 off ✓</span></span>
           </button>
-          <p class="mt-2 text-xs text-muted"><span class="p-locked">Book your slot instantly and save on the full fee.</span><span class="p-open">Fill in your details below to book at the instant price.</span></p>
+          <p class="mt-2 text-xs text-muted"><span class="p-locked p-offer">Book your slot instantly and save on the full fee.</span><span class="p-expired">The instant booking offer has ended. Regular fee applies.</span><span class="p-open">Fill in your details below to book at the instant price.</span></p>
         </div>
 
         <div class="mt-5 space-y-4">
           <div>
-            <label for="f-name" class="mb-1.5 block text-xs font-semibold">Full name</label>
-            <div class="field"><svg class="icon text-[18px] text-brand"><use href="#i-user"/></svg><input id="f-name" name="name" autocomplete="off" placeholder="Your name" required aria-describedby="e-name"></div>
+            <label for="f-nx" class="mb-1.5 block text-xs font-semibold">Full name</label>
+            <div class="field"><svg class="icon text-[18px] text-brand"><use href="#i-user"/></svg><input id="f-nx" name="gsa_a" data-rule="name" autocomplete="off" readonly data-noautofill placeholder="Your name" required aria-describedby="e-name"></div>
             <p id="e-name" class="field-error mt-1" aria-live="polite"></p>
           </div>
           <div>
-            <label for="f-phone" class="mb-1.5 block text-xs font-semibold">Phone number</label>
-            <div class="field"><svg class="icon text-[18px] text-muted"><use href="#i-phone"/></svg><span class="text-sm font-semibold">+91</span><span class="h-[18px] w-px bg-slate-200" aria-hidden="true"></span><input id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="off" maxlength="11" placeholder="98XXX XXXXX" required aria-describedby="e-phone"></div>
+            <label for="f-px" class="mb-1.5 block text-xs font-semibold">Phone number</label>
+            <div class="field"><svg class="icon text-[18px] text-muted"><use href="#i-phone"/></svg><span class="text-sm font-semibold">+91</span><span class="h-[18px] w-px bg-slate-200" aria-hidden="true"></span><input id="f-px" name="gsa_b" data-rule="phone" type="text" inputmode="numeric" autocomplete="off" readonly data-noautofill maxlength="11" placeholder="98XXX XXXXX" required aria-describedby="e-phone"></div>
             <p id="e-phone" class="field-error mt-1" aria-live="polite"></p>
           </div>
           <div>
-            <label for="f-email" class="mb-1.5 block text-xs font-semibold">Email</label>
-            <div class="field"><svg class="icon text-[18px] text-muted"><use href="#i-mail"/></svg><input id="f-email" name="email" type="email" autocomplete="off" placeholder="you@example.com" required aria-describedby="e-email"></div>
+            <label for="f-ex" class="mb-1.5 block text-xs font-semibold">Email</label>
+            <div class="field"><svg class="icon text-[18px] text-muted"><use href="#i-mail"/></svg><input id="f-ex" name="gsa_c" data-rule="email" type="text" inputmode="email" autocapitalize="off" spellcheck="false" autocomplete="off" readonly data-noautofill placeholder="you@example.com" required aria-describedby="e-email"></div>
             <p id="e-email" class="field-error mt-1" aria-live="polite"></p>
           </div>
         </div>
@@ -257,7 +257,7 @@
       </div>
 
       <!-- Enrol card -->
-      <aside class="reveal overflow-hidden rounded-[24px] bg-[#EAF2FF] p-1.5 shadow-soft lg:sticky lg:top-24">
+      <aside class="enrol-card reveal overflow-hidden rounded-[24px] bg-[#EAF2FF] p-1.5 shadow-soft lg:sticky lg:top-24">
         <div class="rounded-[20px] bg-white p-7">
           <p class="inline-flex items-center gap-2 rounded-full bg-[#E8F7EE] px-3 py-1.5 text-xs font-semibold text-[#15803D]"><span class="h-2 w-2 rounded-full bg-[#22C55E]" aria-hidden="true"></span>Admissions open · Next batch 24th March</p>
           <h3 class="mt-4 text-[28px] font-semibold leading-tight tracking-tight">Start the Basic Digital Marketing Program.</h3>
@@ -271,10 +271,10 @@
               <span class="p-locked text-[13px] text-muted">Full program fee</span>
             </div>
             <button type="button" class="offer-strip mt-3 flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left text-[13px] font-semibold" data-reveal aria-live="polite">
-              <span><span class="p-locked">Unlock instant booking offer</span><span class="p-open">Instant booking offer applied</span></span>
-              <span class="offer-chip shrink-0 rounded-full px-2.5 py-1 text-[11px] text-white"><span class="p-locked">Tap to reveal</span><span class="p-open">₹1,000 off ✓</span></span>
+              <span><span class="p-locked p-offer">Unlock instant booking offer</span><span class="p-expired">Instant booking offer expired</span><span class="p-open">Offer ends in <b data-timer>05:00</b></span></span>
+              <span class="offer-chip shrink-0 rounded-full px-2.5 py-1 text-[11px] text-white"><span class="p-locked p-offer">Tap to reveal</span><span class="p-expired">Expired</span><span class="p-open">₹1,000 off ✓</span></span>
             </button>
-            <p class="mt-2 text-xs text-muted"><span class="p-locked">Book your slot instantly and save on the full fee.</span><span class="p-open">Book your slot today to lock in ₹6,500. Regular fee ₹7,500.</span></p>
+            <p class="mt-2 text-xs text-muted"><span class="p-locked p-offer">Book your slot instantly and save on the full fee.</span><span class="p-expired">The instant booking offer has ended. Regular fee applies.</span><span class="p-open">Book your slot today to lock in ₹6,500. Regular fee ₹7,500.</span></p>
           </div>
           <a href="#enquiry" class="btn mt-5 w-full justify-between" data-enquire>Reserve your seat <span class="chip"><svg class="icon text-[18px]"><use href="#i-arrow"/></svg></span></a>
         </div>
@@ -306,7 +306,7 @@
 
     <div class="mt-12 grid gap-6 xl:grid-cols-[812fr_564fr]">
       <!-- Client campaigns -->
-      <article class="reveal relative h-[420px] overflow-hidden rounded-[28px] bg-bento p-8 sm:h-[380px] sm:p-10">
+      <article class="bento-1 reveal relative h-[420px] overflow-hidden rounded-[28px] bg-bento p-8 sm:h-[380px] sm:p-10">
         <div aria-hidden="true" class="absolute left-[38%] top-[60px] h-[760px] w-[760px] rounded-full border border-[#e2e6ec]"></div>
         <img decoding="async" aria-hidden="true" src="assets/images/photos/avatar-teal.jpg" alt="" width="40" height="40" loading="lazy" class="absolute left-[52%] top-[40px] h-10 w-10 rounded-full border-[3px] border-white object-cover shadow-card">
         <img decoding="async" aria-hidden="true" src="assets/images/photos/avatar-man-smile.jpg" alt="" width="40" height="40" loading="lazy" class="absolute right-[6%] top-[70px] h-10 w-10 rounded-full border-[3px] border-white object-cover shadow-card">
@@ -326,7 +326,7 @@
       </article>
 
       <!-- Paid internship -->
-      <article class="reveal relative h-[380px] overflow-hidden rounded-[28px] bg-bento p-8 sm:p-10">
+      <article class="bento-2 reveal relative h-[380px] overflow-hidden rounded-[28px] bg-bento p-8 sm:p-10">
         <h3 class="text-[26px] font-semibold leading-tight">Earn while you learn<br>with a paid <span class="text-accent">internship.</span></h3>
         <p class="mt-3 max-w-[320px] text-[15px] leading-relaxed text-muted">Month 3 is spent on real client accounts, and you get paid for it.</p>
         <svg aria-hidden="true" class="absolute inset-x-0 bottom-0 h-[170px] w-full" viewBox="0 0 564 170" preserveAspectRatio="none"><path d="M0 145 C90 140 120 95 200 112 S300 120 360 92 S470 80 564 10 L564 170 L0 170Z" fill="#DCE6F5"/><path d="M0 145 C90 140 120 95 200 112 S300 120 360 92 S470 80 564 10" fill="none" stroke="#005FDD" stroke-width="2.5"/></svg>
@@ -340,25 +340,25 @@
 
     <div class="mt-6 grid gap-6 xl:grid-cols-[564fr_812fr]">
       <!-- Live classes -->
-      <article class="reveal relative h-[400px] overflow-hidden rounded-[28px] bg-bento p-8 sm:h-[380px] sm:p-10">
+      <article class="bento-3 reveal relative h-[400px] overflow-hidden rounded-[28px] bg-bento p-8 sm:h-[380px] sm:p-10">
         <h3 class="relative z-10 text-[26px] font-semibold leading-tight">Live classes<br>with <span class="text-accent">mentors.</span></h3>
         <p class="relative z-10 mt-3 max-w-[300px] text-[15px] leading-relaxed text-muted">In our Kolkata classroom or online, taught by working marketers.</p>
         <div class="absolute -bottom-6 right-[-10px] h-[220px] w-[180px] rotate-[8deg] 2xl:h-[250px] 2xl:w-[210px] overflow-hidden rounded-2xl border-4 border-white shadow-soft">
           <img decoding="async" src="assets/images/photos/man-smile.jpg" width="900" height="1200" alt="Learner holding a laptop" loading="lazy" class="h-full w-full object-cover object-[50%_35%]">
           <span class="absolute left-3 top-3 flex -rotate-[8deg] items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-[12px] font-semibold"><span class="h-2 w-2 rounded-full bg-[#E5484D]"></span>Live</span>
         </div>
-        <div class="absolute bottom-8 left-6 z-10 flex max-w-[260px] items-center gap-3 rounded-2xl bg-white p-2.5 pr-4 shadow-card sm:left-8 2xl:max-w-none">
+        <div class="mentor-toast absolute bottom-8 left-6 z-10 flex max-w-[260px] items-center gap-3 rounded-2xl bg-white p-2.5 pr-4 shadow-card sm:left-8 2xl:max-w-none">
           <img decoding="async" src="assets/images/photos/avatar-man-glasses.jpg" width="32" height="32" alt="" loading="lazy" class="h-8 w-8 shrink-0 rounded-full object-cover">
           <div><p class="flex justify-between gap-6 text-[13px] font-semibold">Your mentor <span class="font-normal text-muted">now</span></p><p class="text-[13px] text-muted">Class is live. Join from your laptop.</p></div>
         </div>
       </article>
 
       <!-- Placement -->
-      <article class="reveal relative h-[460px] overflow-hidden rounded-[28px] bg-bento p-8 sm:h-[380px] sm:p-10">
+      <article class="bento-4 reveal relative h-[460px] overflow-hidden rounded-[28px] bg-bento p-8 sm:h-[380px] sm:p-10">
         <h3 class="text-[26px] font-semibold leading-tight">Placement support<br>that opens doors.</h3>
         <p class="mt-3 max-w-[260px] text-[15px] leading-relaxed text-muted">Portfolio reviews, mock interviews and referrals.</p>
         <a href="#enquiry" class="btn mt-7" data-enquire>Talk to an expert <span class="chip"><svg class="icon text-[18px]"><use href="#i-arrow"/></svg></span></a>
-        <div aria-hidden="true" class="absolute bottom-8 right-6 w-[290px] sm:right-[8%] sm:top-[110px] sm:bottom-auto">
+        <div aria-hidden="true" class="portfolio-stack absolute bottom-8 right-6 w-[290px] sm:right-[8%] sm:top-[110px] sm:bottom-auto">
           <div class="rounded-2xl bg-white p-3 shadow-card">
             <div class="flex items-center justify-between text-[13px]"><span>Portfolio: <strong class="font-semibold">Draft</strong></span><span class="flex items-center gap-1 rounded-lg px-2 py-1 text-xs shadow-[inset_0_0_0_1px_#e6ebf2]"><svg class="icon text-[11px]"><use href="#i-pencil"/></svg>Edit</span></div>
             <div class="mt-2 flex items-center gap-3 rounded-xl bg-bento p-2"><img decoding="async" src="assets/images/photos/avatar-teal.jpg" width="28" height="28" alt="" loading="lazy" class="h-7 w-7 rounded-md object-cover"><span class="flex-1 space-y-1.5"><span class="block h-1.5 w-3/4 rounded bg-slate-200"></span><span class="block h-1.5 w-1/2 rounded bg-slate-200"></span></span></div>
@@ -554,24 +554,24 @@
           <span class="p-locked text-[13px] text-muted">Full program fee</span>
         </div>
         <button type="button" class="offer-strip mt-3 flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left text-[13px] font-semibold" data-reveal aria-live="polite">
-          <span><span class="p-locked">Unlock instant booking offer</span><span class="p-open">Offer unlocked. Submit to lock in ₹6,500</span></span>
-          <span class="offer-chip shrink-0 rounded-full px-2.5 py-1 text-[11px] text-white"><span class="p-locked">Tap to reveal</span><span class="p-open">₹1,000 off ✓</span></span>
+          <span><span class="p-locked p-offer">Unlock instant booking offer</span><span class="p-expired">Instant booking offer expired</span><span class="p-open">Offer ends in <b data-timer>05:00</b></span></span>
+          <span class="offer-chip shrink-0 rounded-full px-2.5 py-1 text-[11px] text-white"><span class="p-locked p-offer">Tap to reveal</span><span class="p-expired">Expired</span><span class="p-open">₹1,000 off ✓</span></span>
         </button>
       </div>
       <div class="mt-5 space-y-4">
         <div>
-          <label for="m-name" class="mb-1.5 block text-xs font-semibold">Full name</label>
-          <div class="field"><svg class="icon text-[18px] text-brand"><use href="#i-user"/></svg><input id="m-name" name="name" autocomplete="off" placeholder="Your name" required aria-describedby="me-name"></div>
+          <label for="m-nx" class="mb-1.5 block text-xs font-semibold">Full name</label>
+          <div class="field"><svg class="icon text-[18px] text-brand"><use href="#i-user"/></svg><input id="m-nx" name="gsa_a" data-rule="name" autocomplete="off" readonly data-noautofill placeholder="Your name" required aria-describedby="me-name"></div>
           <p id="me-name" class="field-error mt-1" aria-live="polite"></p>
         </div>
         <div>
-          <label for="m-phone" class="mb-1.5 block text-xs font-semibold">Phone number</label>
-          <div class="field"><svg class="icon text-[18px] text-muted"><use href="#i-phone"/></svg><span class="text-sm font-semibold">+91</span><span class="h-[18px] w-px bg-slate-200" aria-hidden="true"></span><input id="m-phone" name="phone" type="tel" inputmode="numeric" autocomplete="off" maxlength="11" placeholder="98XXX XXXXX" required aria-describedby="me-phone"></div>
+          <label for="m-px" class="mb-1.5 block text-xs font-semibold">Phone number</label>
+          <div class="field"><svg class="icon text-[18px] text-muted"><use href="#i-phone"/></svg><span class="text-sm font-semibold">+91</span><span class="h-[18px] w-px bg-slate-200" aria-hidden="true"></span><input id="m-px" name="gsa_b" data-rule="phone" type="text" inputmode="numeric" autocomplete="off" readonly data-noautofill maxlength="11" placeholder="98XXX XXXXX" required aria-describedby="me-phone"></div>
           <p id="me-phone" class="field-error mt-1" aria-live="polite"></p>
         </div>
         <div>
-          <label for="m-email" class="mb-1.5 block text-xs font-semibold">Email</label>
-          <div class="field"><svg class="icon text-[18px] text-muted"><use href="#i-mail"/></svg><input id="m-email" name="email" type="email" autocomplete="off" placeholder="you@example.com" required aria-describedby="me-email"></div>
+          <label for="m-ex" class="mb-1.5 block text-xs font-semibold">Email</label>
+          <div class="field"><svg class="icon text-[18px] text-muted"><use href="#i-mail"/></svg><input id="m-ex" name="gsa_c" data-rule="email" type="text" inputmode="email" autocapitalize="off" spellcheck="false" autocomplete="off" readonly data-noautofill placeholder="you@example.com" required aria-describedby="me-email"></div>
           <p id="me-email" class="field-error mt-1" aria-live="polite"></p>
         </div>
       </div>
